@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDGs 性別平權-學習證書</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 預設字體設定 */
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #0f172a;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-cert-serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 證書精緻雙層裝飾邊框與細膩底紋 */
+    .certificate-frame {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(251, 191, 36, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(244, 63, 94, 0.11), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(20, 184, 166, 0.1), transparent 34%),
+        linear-gradient(180deg, #fffdf9 0%, #fffaf0 100%);
+      box-shadow:
+        0 25px 60px rgba(2, 6, 23, 0.45),
+        inset 0 0 0 1px rgba(217, 119, 6, 0.25);
+    }
+
+    .certificate-inner-border {
+      border: 2px solid rgba(217, 119, 6, 0.45);
+      outline: 6px solid rgba(254, 243, 199, 0.85);
+    }
+
+    /* 姓名底線視覺效果 */
+    .recipient-name-box {
+      border-bottom: 2.5px solid #b45309;
+      min-width: 14rem;
+    }
+
+    /* 列印與存檔專用樣式：確保單頁乾淨輸出、隱藏操作面板並同步姓名 */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* 隱藏導覽列、操作控制區、返回連結與提示文字 */
+      .no-print {
+        display: none !important;
+      }
+
+      /* 證書主容器全幅展開並置中於單頁 */
+      .print-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .certificate-frame {
+        box-shadow: none !important;
+        border-radius: 12px !important;
+        padding: 18px 26px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .certificate-inner-border {
+        padding: 20px 28px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-950">
+
+  <!-- 1. 頂部固定導覽列（列印時隱藏） -->
+  <header class="no-print sticky top-0 z-30 w-full bg-slate-900/90 backdrop-blur-md border-b border-amber-300/25 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <!-- 左上方：標題與徽章 -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-teal-500 border-2 border-amber-200/80 shadow-md flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-xl md:text-2xl font-black text-amber-50 tracking-wide truncate">
+            SDGs 性別平權-學習證書
+          </h1>
+          <p class="hidden sm:block text-xs text-amber-200/85 font-medium">
+            联合国永續發展目標第 5 項 · 專屬學習成就證明
+          </p>
+        </div>
+      </div>
+
+      <!-- 右上方：答對題數與成就摘要 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div
+          id="header-score-badge"
+          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-amber-400 text-slate-900 border-2 border-amber-100 shadow-md flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span id="header-score-text" class="text-xs sm:text-sm md:text-base font-black whitespace-nowrap">
+            第二關答對：6 / 6 題
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 主內容區：姓名輸入與下載控制區 + 證書預覽 -->
+  <main class="print-wrapper flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col items-center gap-5 sm:gap-7">
+
+    <!-- 姓名輸入與下載/列印操作卡片（列印時隱藏） -->
+    <section
+      aria-label="填寫姓名與下載證書"
+      class="no-print w-full max-w-4xl rounded-3xl bg-white/95 backdrop-blur border-2 border-amber-300/80 shadow-xl p-4 sm:p-6"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- 姓名輸入框 -->
+        <div class="flex-1 space-y-1.5">
+          <label for="recipient-name-input" class="block text-sm sm:text-base font-black text-slate-800">
+            請輸入您的姓名（將即時顯示於證書並自動帶入列印／存檔）
+          </label>
+          <div class="relative">
+            <input
+              id="recipient-name-input"
+              type="text"
+              maxlength="30"
+              placeholder="例如：林小華 或 王大明"
+              autocomplete="name"
+              class="w-full px-4 py-3 rounded-2xl bg-amber-50/60 focus:bg-white border-2 border-amber-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-300/40 text-slate-900 font-bold text-base sm:text-lg outline-none transition"
+            />
+            <button
+              id="clear-name-btn"
+              type="button"
+              title="清除姓名"
+              aria-label="清除姓名"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition cursor-pointer"
+            >
+              清除
+            </button>
+          </div>
+          <p id="name-status-hint" class="text-xs text-slate-500 font-medium">
+            輸入後證書上的姓名會立即更新；點擊「下載」可開啟系統列印視窗並儲存為 PDF 或紙本列印。
+          </p>
+        </div>
+
+        <!-- 下載按鈕與關卡返回連結 -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          <button
+            id="download-cert-btn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-amber-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 active:scale-[0.98] text-white font-black text-base shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>下載</span>
+          </button>
+
+          <a
+            href="level2.html"
+            class="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition whitespace-nowrap"
+          >
+            返回第二關
+          </a>
+          <a
+            href="index.html"
+            class="px-4 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-300 transition whitespace-nowrap"
+          >
+            回第一關
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 學習證書本體 -->
+    <article
+      aria-label="SDGs 性別平權小達人學習證書"
+      class="certificate-frame w-full max-w-4xl rounded-[28px] p-4 sm:p-7 md:p-9 border-4 border-amber-400/80"
+    >
+      <div class="certificate-inner-border rounded-[20px] px-5 py-7 sm:px-10 sm:py-10 md:px-14 md:py-12 relative overflow-hidden">
+
+        <!-- 角落幾何裝飾 -->
+        <div class="hidden sm:block absolute top-3 left-3 w-8 h-8 border-t-4 border-l-4 border-amber-500/60 rounded-tl-lg pointer-events-none" aria-hidden="true"></div>
+        <div class="hidden sm:block absolute top-3 right-3 w-8 h-8 border-t-4 border-r-4 border-amber-500/60 rounded-tr-lg pointer-events-none" aria-hidden="true"></div>
+        <div class="hidden sm:block absolute bottom-3 left-3 w-8 h-8 border-b-4 border-l-4 border-amber-500/60 rounded-bl-lg pointer-events-none" aria-hidden="true"></div>
+        <div class="hidden sm:block absolute bottom-3 right-3 w-8 h-8 border-b-4 border-r-4 border-amber-500/60 rounded-br-lg pointer-events-none" aria-hidden="true"></div>
+
+        <!-- 證書頂部徽章與稱號 -->
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500/15 via-amber-400/25 to-teal-500/15 border border-amber-500/40 text-amber-900 text-xs sm:text-sm font-black tracking-widest">
+            <span>UNITED NATIONS SDG 5</span>
+            <span>·</span>
+            <span>性別平權學習認證</span>
+          </div>
+
+          <!-- 稱號主標題 -->
+          <h2 class="font-cert-serif text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-700 via-amber-700 to-teal-800 tracking-wide leading-tight">
+            SDGs 性別平權小達人
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-amber-800/80 tracking-[0.22em] uppercase">
+            CERTIFICATE OF ACHIEVEMENT IN GENDER EQUALITY
+          </p>
+        </div>
+
+        <!-- 受證者姓名展示區 -->
+        <div class="my-7 sm:my-9 text-center space-y-2">
+          <p class="text-sm sm:text-base text-slate-600 font-medium">
+            茲證明
+          </p>
+
+          <div class="flex items-center justify-center">
+            <div class="recipient-name-box px-6 sm:px-10 py-1.5 inline-flex items-center justify-center">
+              <span
+                id="cert-recipient-name"
+                class="font-cert-serif text-2xl sm:text-4xl font-black text-slate-900 tracking-wider break-all"
+              >
+                平權學習者
+              </span>
+            </div>
+          </div>
+
+          <p id="cert-name-caption" class="no-print text-xs text-amber-700/85 font-medium">
+            （尚未輸入姓名時暫以「平權學習者」預覽，輸入後將立即更新）
+          </p>
+        </div>
+
+        <!-- 證書表揚內文 -->
+        <div class="max-w-2xl mx-auto text-center space-y-3">
+          <p class="font-cert-serif text-sm sm:text-lg text-slate-700 leading-relaxed sm:leading-loose">
+            於「SDGs 性別平權」互動闖關學習活動中，圓滿完成村莊知識探索與遊樂園情境分類挑戰，展現尊重多元性別、破除刻板印象與促進機會均等的平權素養，特頒此證書以資鼓勵。
+          </p>
+          <div class="pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold text-slate-700">
+            <span id="cert-score-pill" class="px-3.5 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900">
+              挑戰成績：6 / 6 題
+            </span>
+            <span id="cert-rank-pill" class="px-3.5 py-1 rounded-full bg-emerald-100/90 border border-emerald-300 text-emerald-900">
+              榮譽稱號：平權達人
+            </span>
+          </div>
+        </div>
+
+        <!-- 證書底部：發證日期與官方印章 -->
+        <div class="mt-8 sm:mt-10 pt-5 border-t border-amber-300/60 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <!-- 發證日期 -->
+          <div class="text-center sm:text-left space-y-1">
+            <p class="text-xs text-slate-500 font-bold tracking-wider">發證日期</p>
+            <p id="cert-issue-date" class="font-cert-serif text-base sm:text-lg font-bold text-slate-800">
+              2026年11月30日
+            </p>
+          </div>
+
+          <!-- 中心平權徽章圖示 -->
+          <div class="flex items-center gap-2 text-amber-800/80 text-xs font-bold">
+            <svg class="w-7 h-7 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="5"></circle>
+              <path d="M12 13.5v7.5"></path>
+              <path d="M8.5 17.5h7"></path>
+            </svg>
+            <span>共同打造平等、友善、共融的永續家園</span>
+          </div>
+
+          <!-- 證書印章 SVG -->
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 110 110" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0" aria-label="SDGs 性別平權認證印章">
+              <circle cx="55" cy="55" r="48" fill="rgba(225, 29, 72, 0.08)" stroke="#BE123C" stroke-width="3" stroke-dasharray="5 3" />
+              <circle cx="55" cy="55" r="39" fill="none" stroke="#BE123C" stroke-width="2" />
+              <text x="55" y="45" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="900">SDG 5</text>
+              <text x="55" y="60" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="900">性別平權</text>
+              <text x="55" y="75" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="700">認證章</text>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_NAME_KEY = "sdgs5_certificate_recipient_name";
+      const STORAGE_RESULT_KEY = "sdgs5_level2_result";
+      const DEFAULT_RECIPIENT_NAME = "平權學習者";
+
+      // DOM 元素參考
+      const nameInput = document.getElementById("recipient-name-input");
+      const clearNameBtn = document.getElementById("clear-name-btn");
+      const certRecipientName = document.getElementById("cert-recipient-name");
+      const certNameCaption = document.getElementById("cert-name-caption");
+      const nameStatusHint = document.getElementById("name-status-hint");
+      const downloadCertBtn = document.getElementById("download-cert-btn");
+
+      const headerScoreText = document.getElementById("header-score-text");
+      const certScorePill = document.getElementById("cert-score-pill");
+      const certRankPill = document.getElementById("cert-rank-pill");
+      const certIssueDate = document.getElementById("cert-issue-date");
+
+      /**
+       * 同步證書上的受證者姓名顯示
+       * 若輸入框有文字則顯示使用者姓名；若為空白則顯示預設稱呼「平權學習者」
+       */
+      function syncRecipientName(rawValue) {
+        const trimmed = (rawValue || "").trim();
+        const hasCustomName = trimmed.length > 0;
+
+        certRecipientName.textContent = hasCustomName ? trimmed : DEFAULT_RECIPIENT_NAME;
+        clearNameBtn.classList.toggle("hidden", !hasCustomName);
+
+        if (hasCustomName) {
+          certNameCaption.textContent = `已載入姓名「${trimmed}」，點擊「下載」即可列印或存檔`;
+          nameStatusHint.textContent = `目前證書姓名：${trimmed}（已自動儲存）`;
+        } else {
+          certNameCaption.textContent = "（尚未輸入姓名時暫以「平權學習者」預覽，輸入後將立即更新）";
+          nameStatusHint.textContent = "輸入後證書上的姓名會立即更新；點擊「下載」可開啟系統列印視窗並儲存為 PDF 或紙本列印。";
+        }
+      }
+
+      /**
+       * 載入先前儲存的姓名（若有）
+       */
+      function loadSavedName() {
+        try {
+          const saved = localStorage.getItem(STORAGE_NAME_KEY);
+          if (saved && saved.trim()) {
+            nameInput.value = saved.trim();
+          }
+        } catch (err) {
+          // 忽略儲存存取例外
+        }
+        syncRecipientName(nameInput.value);
+      }
+
+      /**
+       * 讀取 URL 查詢參數與 localStorage 中的成績與等級資訊並更新顯示
+       */
+      function initScoreAndMeta() {
+        const params = new URLSearchParams(window.location.search);
+        let score = params.get("score");
+        let total = params.get("total");
+        let rank = params.get("rank");
+
+        if (!score || !rank) {
+          try {
+            const rawSaved = localStorage.getItem(STORAGE_RESULT_KEY);
+            if (rawSaved) {
+              const parsed = JSON.parse(rawSaved);
+              if (!score && typeof parsed.score === "number") score = String(parsed.score);
+              if (!total && typeof parsed.total === "number") total = String(parsed.total);
+              if (!rank && typeof parsed.rank === "string") rank = parsed.rank;
+            }
+          } catch (err) {
+            // 忽略 JSON 解析錯誤
+          }
+        }
+
+        const safeScore = score !== null && score !== "" ? score : "6";
+        const safeTotal = total !== null && total !== "" ? total : "6";
+        const safeRank = rank && rank.trim() ? rank.trim() : "平權達人";
+
+        headerScoreText.textContent = `第二關答對：${safeScore} / ${safeTotal} 題`;
+        certScorePill.textContent = `挑戰成績：${safeScore} / ${safeTotal} 題`;
+        certRankPill.textContent = `榮譽稱號：${safeRank}`;
+
+        // 格式化今日日期（繁體中文 YYYY年M月D日）
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const day = now.getDate();
+        certIssueDate.textContent = `${year}年${month}月${day}日`;
+      }
+
+      /**
+       * 觸發列印／下載前確保姓名已同步至證書元素與 localStorage
+       */
+      function triggerCertificatePrint() {
+        const currentVal = nameInput.value.trim();
+        syncRecipientName(currentVal);
+        try {
+          if (currentVal) {
+            localStorage.setItem(STORAGE_NAME_KEY, currentVal);
+          } else {
+            localStorage.removeItem(STORAGE_NAME_KEY);
+          }
+        } catch (err) {
+          // 忽略儲存錯誤
+        }
+        window.print();
+      }
+
+      // 監聽姓名輸入即時更新
+      nameInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        syncRecipientName(val);
+        try {
+          if (val.trim()) {
+            localStorage.setItem(STORAGE_NAME_KEY, val.trim());
+          } else {
+            localStorage.removeItem(STORAGE_NAME_KEY);
+          }
+        } catch (err) {
+          // 忽略儲存錯誤
+        }
+      });
+
+      // 清除姓名按鈕
+      clearNameBtn.addEventListener("click", () => {
+        nameInput.value = "";
+        syncRecipientName("");
+        try {
+          localStorage.removeItem(STORAGE_NAME_KEY);
+        } catch (err) {
+          // 忽略儲存錯誤
+        }
+        nameInput.focus();
+      });
+
+      // 下載按鈕綁定 window.print()
+      downloadCertBtn.addEventListener("click", triggerCertificatePrint);
+
+      // 列印前事件：再次確保證書姓名與輸入框完全同步
+      window.addEventListener("beforeprint", () => {
+        syncRecipientName(nameInput.value);
+      });
+
+      // 初始化
+      initScoreAndMeta();
+      loadSavedName();
+    })();
+  </script>
+</body>
+</html>
